@@ -12,6 +12,8 @@ By using {{APP}} you agree to these terms.
 
 Any health, nutrition or activity information in the app is general guidance, not medical advice. Talk to a doctor or other qualified professional before making changes to your diet, exercise or health routine, especially if you are pregnant, have a medical condition or are caring for a child.
 
+Keeping times and use-by dates in Freshwell are rough estimates for typical foods, not a food-safety guarantee. Real keeping times depend on the product, packaging, how it was stored and your fridge temperature. Always follow the date and storage advice on the package, and do not eat food that looks, smells or tastes wrong. If in doubt, throw it out. You are responsible for deciding whether food is safe to eat.
+
 ## Content
 
 The app's text, designs, icons and sounds belong to Wellbits Studio or are used under their licenses (see Settings → Open-source licenses).

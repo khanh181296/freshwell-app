@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <circle cx="100" cy="104" r="70" fill="#fff"/>
-  <path d="M100 52l9 26 26 9-26 9-9 26-9-26-26-9 26-9z" fill="#FF7E55"/>
-  <path d="M138 50l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#FFC857"/>
-  <g transform="translate(100 150)"><circle cx="-11" cy="-2" r="4.5" fill="#4A2E22"/><circle cx="11" cy="-2" r="4.5" fill="#4A2E22"/><path d="M-7 6q7 7 14 0" stroke="#4A2E22" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-19" cy="5" r="4.5" fill="#FFB3A7"/><circle cx="19" cy="5" r="4.5" fill="#FFB3A7"/></g>
+  <rect x="68" y="168" width="14" height="12" rx="4" fill="#0B5F54"/>
+  <rect x="118" y="168" width="14" height="12" rx="4" fill="#0B5F54"/>
+  <rect x="52" y="22" width="96" height="150" rx="24" fill="#F3FBF9"/>
+  <path d="M52 70h96" stroke="#BFE6DE" stroke-width="5"/>
+  <rect x="130" y="36" width="7" height="22" rx="3.5" fill="#13A38F"/>
+  <rect x="130" y="82" width="7" height="34" rx="3.5" fill="#13A38F"/>
+  <path d="M156 34l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#fff"/>
+  <path d="M34 92l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#fff"/>
+  <g transform="translate(96 112)"><circle cx="-16" cy="-4" r="7" fill="#4A2E22"/><circle cx="16" cy="-4" r="7" fill="#4A2E22"/><circle cx="-13.5" cy="-6.5" r="2.4" fill="#fff"/><circle cx="18.5" cy="-6.5" r="2.4" fill="#fff"/><path d="M-11 12q11 11 22 0" stroke="#4A2E22" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-29" cy="10" r="6.5" fill="#FFB3A7"/><circle cx="29" cy="10" r="6.5" fill="#FFB3A7"/></g>
+  <g transform="translate(84 46) rotate(-30)"><path d="M0 -17C11 -13 13 3 0 17C-13 3 -11 -13 0 -17Z" fill="#5CC46A"/><path d="M0 -12V15M0 -2l-6-5M0 5l6-5" stroke="#2F8F45" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
 </svg>

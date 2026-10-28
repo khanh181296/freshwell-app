@@ -8,6 +8,10 @@ _Last updated: {{DATE}}_
 
 Your settings, history and everything you type into the app are stored only on your phone. We do not have servers that receive them. Deleting the app, or tapping **Delete all my data** in Settings, removes them.
 
+## Your fridge and shopping list
+
+The foods you add, where you keep them, their use-by dates, your shopping list and the history of what you used or threw away are stored only on your phone. They are never sent to us, to advertisers or to analytics. Freshwell does not use the camera, microphone, location or your contacts.
+
 ## Advertising (Google AdMob)
 
 The free version shows ads from Google AdMob. To show and measure ads, Google may collect your device's advertising ID, approximate location from your IP address, and how you interact with ads.
