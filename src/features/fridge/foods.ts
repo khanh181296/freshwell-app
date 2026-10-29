@@ -53,7 +53,7 @@ export const FOODS = {
   avocado: { emoji: '🥑', days: { pantry: 4, fridge: 5 } },
   juice: { emoji: '🧃', days: { fridge: 7 } },
   icecream: { emoji: '🍨', days: { freezer: 60 } },
-  sauce: { emoji: '🫙', days: { fridge: 90 } },
+  sauce: { emoji: '🥫', days: { fridge: 90 } },
 } as const satisfies Record<string, { emoji: string; days: Shelf }>
 
 export type FoodKey = keyof typeof FOODS
