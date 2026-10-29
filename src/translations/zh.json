@@ -47,7 +47,8 @@
     "terms": "使用条款",
     "deleteData": "删除我的所有数据",
     "deleteDataConfirm": "删除所有数据？",
-    "deleteDataMessage": "这台手机上的所有数据和设置都会被删除，且无法恢复。"
+    "deleteDataMessage": "这台手机上的所有数据和设置都会被删除，且无法恢复。",
+    "about": "关于"
   },
   "reminders": {
     "title_one": "{{count}} 样食物要尽快吃 🥬",
@@ -341,5 +342,9 @@
     "juice": "果汁",
     "icecream": "冰淇淋",
     "sauce": "酱料和罐装"
+  },
+  "about": {
+    "version": "版本 {{version}}",
+    "madeBy": "Wellbits Studio 用 💛 打造"
   }
 }
