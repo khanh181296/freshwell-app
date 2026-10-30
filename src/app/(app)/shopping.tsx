@@ -7,7 +7,7 @@ import Animated, { FadeInDown, LinearTransition } from 'react-native-reanimated'
 
 import { toast } from '@/components/feedback'
 import { Button, Checkbox, Chip, Icon, Input, Screen, Text } from '@/components/ui'
-import { CUSTOM_EMOJI, FOODS, matchFood, useFridgeStore } from '@/features/fridge'
+import { CUSTOM_EMOJI, FOODS, itemName, matchFood, useFridgeStore } from '@/features/fridge'
 import { analytics } from '@/lib/analytics'
 import { playEffect } from '@/lib/sound'
 
@@ -92,7 +92,7 @@ export default function ShoppingScreen() {
               <Chip
                 key={item.name}
                 emoji={item.emoji}
-                label={item.name}
+                label={itemName(item)}
                 onPress={() => add(item.name, item.emoji, item.food)}
               />
             ))}
@@ -124,7 +124,7 @@ export default function ShoppingScreen() {
                   className={item.done ? 'flex-1 text-muted-foreground line-through' : 'flex-1'}
                   numberOfLines={1}
                 >
-                  {item.name}
+                  {itemName(item)}
                 </Text>
                 <Pressable
                   accessibilityRole="button"

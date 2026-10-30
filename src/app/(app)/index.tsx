@@ -1,10 +1,10 @@
 import * as Haptics from 'expo-haptics'
 import { router } from 'expo-router'
-import { Plus } from 'lucide-react-native'
-import { useMemo, useState } from 'react'
+import { Check, Plus, Trash2 } from 'lucide-react-native'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pressable, View } from 'react-native'
-import Animated, { FadeInDown, LinearTransition } from 'react-native-reanimated'
+import Animated, { FadeInDown, FadeOutRight, LinearTransition } from 'react-native-reanimated'
 
 import { toast } from '@/components/feedback'
 import { Confetti } from '@/components/motion'
@@ -12,13 +12,15 @@ import { Icon, Screen, SegmentedControl, Text } from '@/components/ui'
 import {
   DaysBadge,
   daysLeft,
-  FridgeBuddy,
+  FridgeDoor,
   fridgeMood,
   groupByFreshness,
   type Item,
+  itemName,
   type Outcome,
   type Place,
   PLACE_EMOJI,
+  useFreshColor,
   useFridgeStore,
 } from '@/features/fridge'
 import { analytics } from '@/lib/analytics'
@@ -37,6 +39,8 @@ export default function FridgeScreen() {
     [items, filter],
   )
   const { expired, soon, mood } = fridgeMood(items)
+  // The door creaks open once when the fridge first appears
+  useEffect(() => playEffect('door'), [])
   const now = new Date()
 
   const status = !items.length
@@ -53,20 +57,20 @@ export default function FridgeScreen() {
     analytics.track({ name: 'food_used', outcome, daysLeft: entry.daysLeft })
     if (outcome === 'tossed') {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning)
-      playEffect('whoosh')
-      toast.info(t('fridge.tossedToast', { name: item.name }))
+      playEffect('trash')
+      toast.info(t('fridge.tossedToast', { name: itemName(item) }))
       return
     }
     if (entry.daysLeft >= 0 && entry.daysLeft <= 1) {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
-      playEffect('win')
+      playEffect('marimba')
       setBurst((value) => value + 1)
-      toast.success(t('fridge.rescuedToast', { name: item.name }))
+      toast.success(t('fridge.rescuedToast', { name: itemName(item) }))
       return
     }
     void Haptics.selectionAsync()
-    playEffect('add')
-    toast.success(t('fridge.eatenToast', { name: item.name }))
+    playEffect('crunch')
+    toast.success(t('fridge.eatenToast', { name: itemName(item) }))
   }
 
   return (
@@ -79,17 +83,15 @@ export default function FridgeScreen() {
           </Text>
         </View>
 
-        <View className="flex-row items-center gap-3 overflow-hidden rounded-3xl bg-primary p-4">
+        <View>
           {burst > 0 && <Confetti burstKey={String(burst)} emojis={['🥬', '✨', '🥕', '💚']} />}
-          <FridgeBuddy mood={mood} size={112} />
-          <View className="flex-1 gap-1">
-            <Text variant="h3" tone="inverse">
-              {status}
-            </Text>
-            <Text variant="caption" tone="inverse" className="opacity-90">
-              {t('fridge.note')}
-            </Text>
-          </View>
+          <FridgeDoor items={items} mood={mood} />
+        </View>
+        <View className="gap-0.5 px-1">
+          <Text variant="h3">{status}</Text>
+          <Text variant="caption" tone="muted">
+            {t('fridge.note')}
+          </Text>
         </View>
 
         <SegmentedControl<Filter>
@@ -113,6 +115,7 @@ export default function FridgeScreen() {
                 <Animated.View
                   key={item.id}
                   entering={FadeInDown.delay(Math.min(index, 6) * 40)}
+                  exiting={FadeOutRight.duration(260)}
                   layout={LinearTransition}
                 >
                   <Row item={item} days={daysLeft(item.expires, now)} onUse={use} />
@@ -138,10 +141,10 @@ export default function FridgeScreen() {
         accessibilityLabel={t('fridge.add')}
         onPress={() => router.push('/item')}
         testID="add-food"
-        className="absolute bottom-6 right-5 h-14 flex-row items-center gap-2 rounded-full bg-primary px-5 shadow-lg active:scale-95"
+        className="absolute bottom-5 right-5 h-14 flex-row items-center gap-2 rounded-full bg-tomato px-5 shadow-lg active:scale-95"
       >
-        <Icon as={Plus} size={22} color="primary-foreground" />
-        <Text variant="h3" tone="inverse">
+        <Icon as={Plus} size={22} color="enamel" />
+        <Text variant="h3" className="text-white">
           {t('fridge.add')}
         </Text>
       </Pressable>
@@ -159,20 +162,22 @@ function Row({
   onUse: (item: Item, outcome: Outcome) => void
 }) {
   const { t } = useTranslation()
+  const color = useFreshColor()
   return (
-    <View className="flex-row items-center gap-3 rounded-2xl border border-border bg-card p-3">
+    <View className="flex-row items-center overflow-hidden rounded-2xl border border-border bg-card">
+      <View style={{ width: 6, alignSelf: 'stretch', backgroundColor: color(days) }} />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('item.titleEdit')}
         onPress={() => router.push({ pathname: '/item', params: { id: item.id } })}
-        className="flex-1 flex-row items-center gap-3 active:opacity-70"
+        className="flex-1 flex-row items-center gap-3 py-3 pl-3 active:opacity-70"
       >
-        <View className="size-12 items-center justify-center rounded-2xl bg-muted">
+        <View className="size-12 items-center justify-center rounded-2xl bg-frost">
           <Text className="text-2xl">{item.emoji}</Text>
         </View>
         <View className="flex-1 gap-1">
-          <Text variant="label" numberOfLines={1}>
-            {item.name}
+          <Text className="font-nunito-bold text-base" numberOfLines={1}>
+            {itemName(item)}
           </Text>
           <View className="flex-row items-center gap-2">
             <DaysBadge days={days} />
@@ -180,26 +185,28 @@ function Row({
           </View>
         </View>
       </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('fridge.eatLabel', { name: item.name })}
-        onPress={() => onUse(item, 'eaten')}
-        testID={`eat-${item.id}`}
-        hitSlop={6}
-        className="size-11 items-center justify-center rounded-full bg-primary/15 active:scale-90"
-      >
-        <Text className="text-lg">✅</Text>
-      </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('fridge.tossLabel', { name: item.name })}
-        onPress={() => onUse(item, 'tossed')}
-        testID={`toss-${item.id}`}
-        hitSlop={6}
-        className="size-11 items-center justify-center rounded-full bg-muted active:scale-90"
-      >
-        <Text className="text-lg">🗑️</Text>
-      </Pressable>
+      <View className="flex-row gap-2 pr-3">
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('fridge.eatLabel', { name: itemName(item) })}
+          onPress={() => onUse(item, 'eaten')}
+          testID={`eat-${item.id}`}
+          hitSlop={6}
+          className="size-11 items-center justify-center rounded-full bg-leaf active:scale-90"
+        >
+          <Icon as={Check} size={22} color="enamel" strokeWidth={3} />
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('fridge.tossLabel', { name: itemName(item) })}
+          onPress={() => onUse(item, 'tossed')}
+          testID={`toss-${item.id}`}
+          hitSlop={6}
+          className="size-11 items-center justify-center rounded-full bg-muted active:scale-90"
+        >
+          <Icon as={Trash2} size={19} color="muted-foreground" />
+        </Pressable>
+      </View>
     </View>
   )
 }

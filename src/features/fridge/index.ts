@@ -1,6 +1,7 @@
 export * from './calc'
 export { DaysBadge, useDaysLabel } from './components/days-badge'
 export { FridgeBuddy, type Mood } from './components/fridge-buddy'
+export { FridgeDoor, useFreshColor } from './components/fridge-door'
 export * from './foods'
 export { useFridgeStore } from './store'
-export { foodName, matchFood, useFoodName } from './use-food-name'
+export { foodName, itemName, matchFood, useFoodName } from './use-food-name'

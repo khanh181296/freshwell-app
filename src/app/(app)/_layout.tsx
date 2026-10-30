@@ -2,8 +2,7 @@ import { Redirect, Tabs } from 'expo-router'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { BRAND } from '@/brand'
-import { FunTabBar } from '@/components/navigation/fun-tab-bar'
+import { MagnetTabBar } from '@/components/navigation/magnet-tab-bar'
 import { appReminders, useAppStore } from '@/features/app'
 import { useFridgeStore } from '@/features/fridge'
 import { scheduleReminders } from '@/lib/reminders'
@@ -28,10 +27,7 @@ export default function AppLayout() {
   if (!onboarded) return <Redirect href="/welcome" />
 
   return (
-    <Tabs
-      tabBar={(props) => <FunTabBar {...props} emoji={BRAND.tabEmoji} />}
-      screenOptions={{ headerShown: false }}
-    >
+    <Tabs tabBar={(props) => <MagnetTabBar {...props} />} screenOptions={{ headerShown: false }}>
       <Tabs.Screen
         name="index"
         options={{ title: t('tabs.home'), tabBarButtonTestID: 'tab-home' }}

@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native'
 import Animated, { FadeInDown } from 'react-native-reanimated'
 
 import { Icon, Screen, SegmentedControl, Text } from '@/components/ui'
-import { daysWithoutWaste, useFridgeStore, wasteStats } from '@/features/fridge'
+import { daysWithoutWaste, itemName, useFridgeStore, wasteStats } from '@/features/fridge'
 
 type Range = '7' | '30'
 
@@ -69,7 +69,7 @@ export default function StatsScreen() {
           stats.mostTossed.map((entry) => (
             <View key={entry.name} className="flex-row items-center gap-3">
               <Text className="text-xl">{entry.emoji}</Text>
-              <Text className="flex-1">{entry.name}</Text>
+              <Text className="flex-1">{itemName(entry)}</Text>
               <Text variant="label" tone="destructive">
                 {t('stats.times', { count: entry.count })}
               </Text>
@@ -95,7 +95,7 @@ export default function StatsScreen() {
                 <Text className="text-xl">{entry.emoji}</Text>
                 <View className="flex-1">
                   <Text variant="label" numberOfLines={1}>
-                    {entry.name}
+                    {itemName(entry)}
                   </Text>
                   <Text variant="caption" tone="muted">
                     {entry.outcome === 'eaten' ? t('stats.eaten') : t('stats.tossed')}

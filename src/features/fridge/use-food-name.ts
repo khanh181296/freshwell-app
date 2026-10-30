@@ -19,3 +19,17 @@ export function useFoodName() {
   useTranslation()
   return foodName
 }
+
+/**
+ * The name to show for a stocked or listed food: a known food still under its own name (in any
+ * language) follows the app language; a name the user typed themselves is kept as written.
+ */
+export function itemName(entry: { name: string; food?: FoodKey }) {
+  const food = entry.food
+  if (!food) return entry.name
+  const typed = entry.name.trim().toLowerCase()
+  const own = Object.keys(i18n.options.resources ?? {}).some(
+    (lng) => i18n.t(`foods.${food}`, { lng }).toLowerCase() === typed,
+  )
+  return own || !typed ? foodName(food) : entry.name
+}

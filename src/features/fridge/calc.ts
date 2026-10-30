@@ -103,11 +103,16 @@ export function wasteStats(log: LogEntry[], days: number, now = new Date()) {
   const eaten = recent.filter((entry) => entry.outcome === 'eaten').length
   const tossed = recent.length - eaten
   const rescued = recent.filter((entry) => entry.outcome === 'eaten' && entry.daysLeft <= 1).length
-  const counts = new Map<string, { name: string; emoji: string; count: number }>()
+  const counts = new Map<string, { name: string; emoji: string; food?: FoodKey; count: number }>()
   for (const entry of recent) {
     if (entry.outcome !== 'tossed') continue
     const key = entry.food ?? entry.name.toLowerCase()
-    const current = counts.get(key) ?? { name: entry.name, emoji: entry.emoji, count: 0 }
+    const current = counts.get(key) ?? {
+      name: entry.name,
+      emoji: entry.emoji,
+      food: entry.food,
+      count: 0,
+    }
     counts.set(key, { ...current, count: current.count + 1 })
   }
   return {

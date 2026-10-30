@@ -19,6 +19,7 @@ import {
   type FoodKey,
   FOODS,
   fromKey,
+  itemName,
   matchFood,
   type Place,
   PLACE_EMOJI,
@@ -62,7 +63,7 @@ export default function ItemScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>()
   const existing = useFridgeStore((state) => state.items.find((item) => item.id === id))
   const today = dayKey(new Date())
-  const [name, setName] = useState(existing?.name ?? '')
+  const [name, setName] = useState(existing ? itemName(existing) : '')
   const [emoji, setEmoji] = useState(existing?.emoji ?? CUSTOM_EMOJI[0])
   const [food, setFood] = useState<FoodKey | undefined>(existing?.food)
   const [place, setPlace] = useState<Place>(existing?.place ?? 'fridge')
@@ -139,7 +140,7 @@ export default function ItemScreen() {
   const remove = async () => {
     if (!existing) return
     const confirmed = await dialog.confirm({
-      title: t('item.deleteConfirm', { name: existing.name }),
+      title: t('item.deleteConfirm', { name: itemName(existing) }),
       message: t('item.deleteHint'),
       confirmLabel: t('item.delete'),
       destructive: true,
